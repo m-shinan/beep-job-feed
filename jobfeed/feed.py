@@ -30,7 +30,7 @@ def dedupe(jobs):
     seen, out = set(), []
     for j in jobs:
         k = (j["company"].strip().lower(), j["title"].strip().lower(),
-             normalize_city(j["city"]), j["url"].split("?")[0])
+             normalize_city(j["city"]), j.get("url", "").split("?")[0])
         if k not in seen:
             seen.add(k)
             out.append(j)
